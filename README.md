@@ -237,7 +237,7 @@ El proyecto incluye una colección de Postman para probar todos los endpoints.
 
 ![Bodega No Encontrada](images/bodega-no-encontrada.png)
 
-> *Error al buscar una bodega con ID inexistente*
+> *Error al buscar o eliminar una bodega con ID inexistente*
 
 ## 📝 Alcance del Proyecto
 
