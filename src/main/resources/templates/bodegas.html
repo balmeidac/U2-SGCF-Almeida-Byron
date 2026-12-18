@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Bodegas - SGCF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #0B3D91;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #0B3D91;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f5fb;
+        }
+
+        .activa {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .inactiva {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .api-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2F80ED;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Gestión de Bodegas</h1>
+    <p class="subtitle">Sistema de Gestión Comercial y de Facturación</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Dirección</th>
+                <th>Ciudad</th>
+                <th>Responsable</th>
+                <th>Teléfono</th>
+                <th>Capacidad (m²)</th>
+                <th>Estado</th>
+                <th>Principal</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="bodega : ${bodegas}">
+                <td th:text="${bodega.id}"></td>
+                <td th:text="${bodega.codigo}"></td>
+                <td th:text="${bodega.nombre}"></td>
+                <td th:text="${bodega.descripcion}"></td>
+                <td th:text="${bodega.direccion}"></td>
+                <td th:text="${bodega.ciudad}"></td>
+                <td th:text="${bodega.responsable}"></td>
+                <td th:text="${bodega.telefono}"></td>
+                <td th:text="${bodega.capacidadM2}"></td>
+                <td>
+                    <span th:text="${bodega.estado}"
+                          th:class="${bodega.estado == 'ACTIVA'} ? 'activa' : 'inactiva'">
+                    </span>
+                </td>
+                <td th:text="${bodega.principal ? 'Sí' : 'No'}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(bodegas)}">
+                <td colspan="11" class="empty">
+                    No existen bodegas registradas.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a class="api-link" href="/api/bodegas">
+        Consultar API REST de Bodegas
+    </a>
+
+</div>
+
+</body>
+</html>
