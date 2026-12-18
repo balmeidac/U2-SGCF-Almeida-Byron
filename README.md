@@ -11,7 +11,7 @@
 
   **Bases de la Programación Web · Unidad 2 · Sistema Comercial y de Facturación**
 
-  [Autor](#-autor) · [Tecnologías](#-tecnologías) · [Instalación](#-instalación) · [Endpoints](#-endpoints) · [Pruebas](#-pruebas)
+  [Autor](#autor) · [Tecnologías](#tecnologías-utilizadas) · [Instalación](#instalación-y-ejecución) · [Endpoints](#endpoints-de-la-api) · [Pruebas](#pruebas-con-postman)
 
 </div>
 
