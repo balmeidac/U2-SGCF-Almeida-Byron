@@ -9,7 +9,7 @@
   ![Maven](https://img.shields.io/badge/Maven-3.x-red)
   ![License](https://img.shields.io/badge/License-Educational-blue)
 
-  **Bases de la Programación Web · Unidad 2 · Sistema de Gestión de Control de Fertilizantes**
+  **Bases de la Programación Web · Unidad 2 · Sistema Comercial y de Facturación**
 
   [Autor](#-autor) · [Tecnologías](#-tecnologías) · [Instalación](#-instalación) · [Endpoints](#-endpoints) · [Pruebas](#-pruebas)
 
@@ -19,7 +19,7 @@
 
 ## 📋 Descripción
 
-API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión de bodegas en el Sistema de Gestión de Control de Fertilizantes (SGCF). Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y almacenamiento en memoria.
+API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión de bodegas en un Sistema Comercial y de Facturación. Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y almacenamiento en memoria.
 
 **Endpoint principal:** `/api/bodegas`
 
