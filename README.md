@@ -11,7 +11,7 @@
 
   **Bases de la Programación Web · Unidad 2 · Sistema Comercial y de Facturación**
 
-  [Autor](#autor) · [Tecnologías](#tecnologías-utilizadas) · [Instalación](#instalación-y-ejecución) · [Endpoints](#endpoints-de-la-api) · [Pruebas](#pruebas-con-postman)
+  [Autor](#autor) · [Tecnologías](#tecnologias) · [Instalación](#instalacion) · [Endpoints](#endpoints) · [Pruebas](#pruebas)
 
 </div>
 
@@ -72,6 +72,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 - **DTO Pattern** para separación de entrada/salida de datos
 - **Manejo de excepciones** centralizado
 
+<a id="tecnologias"></a>
 ## 🛠️ Tecnologías Utilizadas
 
 | Tecnología | Versión | Uso |
@@ -90,6 +91,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 - **Postman** (opcional, para probar la colección)
 - Conexión a internet (primera ejecución para descargar dependencias)
 
+<a id="instalacion"></a>
 ## 🚀 Instalación y Ejecución
 
 ### Clonar el repositorio
@@ -121,6 +123,7 @@ La API estará disponible en: **http://localhost:8080**
 
 > ⚠️ **Nota:** Este proyecto utiliza un repositorio en memoria, por lo que los datos se pierden al detener la aplicación.
 
+<a id="endpoints"></a>
 ## 🔌 Endpoints de la API
 
 ### Operaciones CRUD
@@ -184,6 +187,7 @@ La API estará disponible en: **http://localhost:8080**
 
 > *Diagrama visual de todos los endpoints de la API organizados por método HTTP*
 
+<a id="pruebas"></a>
 ## 🧪 Pruebas con Postman
 
 El proyecto incluye una colección de Postman para probar todos los endpoints.
@@ -251,6 +255,7 @@ Este proyecto es una práctica educativa que incluye:
 
 ---
 
+<a id="autor"></a>
 ## 👤 Autor
 
 <div align="center">
@@ -268,6 +273,6 @@ Universidad Técnica Estatal de Quevedo (UTEQ)
 
 <div align="center">
 
-  **[⬆ Volver al inicio](#-api-rest-de-gestión-de-bodegas)**
+  **[⬆ Volver al inicio](#api-rest-de-gestin-de-bodegas)**
 
 </div>
