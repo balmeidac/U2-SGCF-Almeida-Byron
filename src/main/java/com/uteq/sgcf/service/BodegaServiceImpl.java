@@ -7,25 +7,24 @@ import com.uteq.sgcf.exception.BodegaNoEncontradaException;
 import com.uteq.sgcf.exception.BodegaPrincipalDuplicadaException;
 import com.uteq.sgcf.exception.CodigoBodegaDuplicadoException;
 import com.uteq.sgcf.model.Bodega;
+import com.uteq.sgcf.repository.BodegaRepositoryMemoria;
 import org.springframework.stereotype.Service;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class BodegaServiceImpl implements BodegaService {
 
-    // Temporary storage for warehouses
-    private final Map<Long, Bodega> bodegas = new LinkedHashMap<>();
+    private final BodegaRepositoryMemoria repository;
 
-    // Automatic ID generator
-    private Long siguienteId = 1L;
+    public BodegaServiceImpl(BodegaRepositoryMemoria repository) {
+        this.repository = repository;
+    }
 
     // Retrieve all warehouses
     @Override
     public List<BodegaResponse> listar() {
-        return bodegas.values()
+        return repository.listarTodas()
                 .stream()
                 .map(this::convertirAResponse)
                 .toList();
@@ -46,9 +45,7 @@ public class BodegaServiceImpl implements BodegaService {
         validarBodegaPrincipal(request.principal(), request.estado(), null);
 
         Bodega bodega = convertirAModelo(request);
-        bodega.setId(siguienteId++);
-
-        bodegas.put(bodega.getId(), bodega);
+        repository.guardar(bodega);
 
         return convertirAResponse(bodega);
     }
@@ -73,6 +70,8 @@ public class BodegaServiceImpl implements BodegaService {
         bodega.setEstado(request.estado());
         bodega.setPrincipal(request.principal());
 
+        repository.guardar(bodega);
+
         return convertirAResponse(bodega);
     }
 
@@ -80,26 +79,21 @@ public class BodegaServiceImpl implements BodegaService {
     @Override
     public void eliminar(Long id) {
         obtenerBodega(id);
-        bodegas.remove(id);
+        repository.eliminar(id);
     }
 
     // Find a warehouse or throw an exception
     private Bodega obtenerBodega(Long id) {
-        Bodega bodega = bodegas.get(id);
-
-        if (bodega == null) {
-            throw new BodegaNoEncontradaException(
-                    "No existe una bodega con el ID: " + id
-            );
-        }
-
-        return bodega;
+        return repository.buscarPorId(id)
+                .orElseThrow(() -> new BodegaNoEncontradaException(
+                        "No existe una bodega con el ID: " + id
+                ));
     }
 
     // Validate unique warehouse code
     private void validarCodigoDuplicado(String codigo, Long idExcluir) {
 
-        boolean duplicado = bodegas.values().stream()
+        boolean duplicado = repository.listarTodas().stream()
                 .anyMatch(b ->
                         b.getCodigo().trim().equalsIgnoreCase(codigo.trim())
                                 && !b.getId().equals(idExcluir)
@@ -118,7 +112,7 @@ public class BodegaServiceImpl implements BodegaService {
 
         if (Boolean.TRUE.equals(principal) && "ACTIVA".equals(estado)) {
 
-            boolean existePrincipalActiva = bodegas.values().stream()
+            boolean existePrincipalActiva = repository.listarTodas().stream()
                     .anyMatch(b ->
                             Boolean.TRUE.equals(b.getPrincipal())
                                     && "ACTIVA".equals(b.getEstado())
