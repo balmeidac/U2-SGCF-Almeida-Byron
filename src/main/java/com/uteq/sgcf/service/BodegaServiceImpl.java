@@ -15,6 +15,7 @@ import java.util.List;
 @Service
 public class BodegaServiceImpl implements BodegaService {
 
+    // INYECCIÓN DE DEPENDENCIA: Repositorio de bodega inyectado por Spring
     private final BodegaRepositoryMemoria repository;
 
     public BodegaServiceImpl(BodegaRepositoryMemoria repository) {
@@ -90,7 +91,7 @@ public class BodegaServiceImpl implements BodegaService {
                 ));
     }
 
-    // Validate unique warehouse code
+    // REGLA DE NEGOCIO: El código de bodega debe ser único (no puede duplicarse)
     private void validarCodigoDuplicado(String codigo, Long idExcluir) {
 
         boolean duplicado = repository.listarTodas().stream()
@@ -106,7 +107,7 @@ public class BodegaServiceImpl implements BodegaService {
         }
     }
 
-    // Validate that only one active principal warehouse exists
+    // REGLA DE NEGOCIO: Solo puede existir una bodega principal activa
     private void validarBodegaPrincipal(
             Boolean principal, String estado, Long idExcluir) {
 

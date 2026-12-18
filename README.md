@@ -1,0 +1,273 @@
+<div align="center">
+
+  # 🏭 API REST de Gestión de Bodegas
+
+  **Universidad Técnica Estatal de Quevedo (UTEQ)**
+
+  ![Java](https://img.shields.io/badge/Java-21-orange)
+  ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.3-green)
+  ![Maven](https://img.shields.io/badge/Maven-3.x-red)
+  ![License](https://img.shields.io/badge/License-Educational-blue)
+
+  **Bases de la Programación Web · Unidad 2 · Sistema de Gestión de Control de Fertilizantes**
+
+  [Autor](#-autor) · [Tecnologías](#-tecnologías) · [Instalación](#-instalación) · [Endpoints](#-endpoints) · [Pruebas](#-pruebas)
+
+</div>
+
+---
+
+## 📋 Descripción
+
+API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión de bodegas en el Sistema de Gestión de Control de Fertilizantes (SGCF). Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y almacenamiento en memoria.
+
+**Endpoint principal:** `/api/bodegas`
+
+## 📊 Modelo de Datos
+
+### Entidad: Bodega
+
+| Atributo | Tipo | Restricciones |
+|----------|------|--------------|
+| `id` | Long | Autogenerado por el repositorio |
+| `codigo` | String | Obligatorio, único (case-insensitive) |
+| `nombre` | String | Obligatorio |
+| `descripcion` | String | Opcional |
+| `direccion` | String | Opcional |
+| `ciudad` | String | Opcional |
+| `responsable` | String | Opcional |
+| `telefono` | String | Opcional |
+| `capacidadM2` | Double | Opcional |
+| `estado` | String | Valores: "ACTIVA", "INACTIVA" |
+| `principal` | Boolean | `true` = Bodega principal, `false` = Bodega normal |
+
+### ⚙️ Reglas de Negocio
+
+- **Unicidad de código:** No permite códigos duplicados (retorna HTTP 409 Conflict)
+- **Bodega principal única:** Solo puede existir una bodega principal activa (HTTP 409 Conflict)
+- **Validación de estado:** La regla de bodega principal única solo aplica cuando `principal=true` y `estado="ACTIVA"`
+
+## 🏗️ Arquitectura del Proyecto
+
+### Diagrama de Arquitectura
+
+![Diagrama de Arquitectura](images/diagrama-arquitectura.png)
+
+> *Diagrama visual de la arquitectura por capas del proyecto*
+
+### Estructura de Paquetes
+
+- **`model`** - Entidades de dominio (Bodega)
+- **`repository`** - Repositorio en memoria (BodegaRepositoryMemoria)
+- **`service`** - Lógica de negocio y validaciones
+- **`controller`** - Endpoints REST (BodegaRestController) y Web (BodegaWebController)
+- **`dto`** - Objetos de transferencia de datos (Request/Response)
+- **`exception`** - Excepciones personalizadas de negocio
+- **`config`** - Configuración de la aplicación (WebConfig)
+
+### Patrones de Diseño
+
+- **Inyección de dependencias** por constructor
+- **Separación de responsabilidades** por capas
+- **DTO Pattern** para separación de entrada/salida de datos
+- **Manejo de excepciones** centralizado
+
+## 🛠️ Tecnologías Utilizadas
+
+| Tecnología | Versión | Uso |
+|------------|---------|-----|
+| Java | 21 | Lenguaje de programación |
+| Spring Boot | 4.1.3 | Framework principal |
+| Spring Web MVC | - | API REST y controladores web |
+| Spring Validation | - | Validación de beans |
+| Thymeleaf | - | Motor de plantillas (opcional) |
+| Maven | 3.x | Gestión de dependencias |
+
+## 📦 Requisitos Previos
+
+- **JDK 21** instalado y configurado
+- **Maven** (incluido como wrapper en el proyecto)
+- **Postman** (opcional, para probar la colección)
+- Conexión a internet (primera ejecución para descargar dependencias)
+
+## 🚀 Instalación y Ejecución
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/balmeidac/U2-SGCF-Almeida-Byron.git
+cd U2_SGCF_Almeida_Coello
+```
+
+### Compilar y ejecutar
+
+**Windows (PowerShell):**
+
+```powershell
+.\mvnw.cmd clean verify
+.\mvnw.cmd spring-boot:run
+```
+
+**Linux/macOS:**
+
+```bash
+./mvnw clean verify
+./mvnw spring-boot:run
+```
+
+### Acceso a la API
+
+La API estará disponible en: **http://localhost:8080**
+
+> ⚠️ **Nota:** Este proyecto utiliza un repositorio en memoria, por lo que los datos se pierden al detener la aplicación.
+
+## 🔌 Endpoints de la API
+
+### Operaciones CRUD
+
+| Método | Endpoint | Descripción | Códigos HTTP |
+|--------|----------|-------------|--------------|
+| `GET` | `/api/bodegas` | Listar todas las bodegas | 200 |
+| `GET` | `/api/bodegas/{id}` | Obtener bodega por ID | 200, 404 |
+| `POST` | `/api/bodegas` | Crear nueva bodega | 201, 400, 409 |
+| `PUT` | `/api/bodegas/{id}` | Actualizar bodega existente | 200, 400, 404, 409 |
+| `DELETE` | `/api/bodegas/{id}` | Eliminar bodega | 204, 404 |
+
+### Ejemplos de Uso
+
+#### Crear bodega (POST)
+
+```json
+{
+  "codigo": "BOD-001",
+  "nombre": "Bodega Central",
+  "descripcion": "Bodega principal de almacenamiento",
+  "direccion": "Av. Principal 123",
+  "ciudad": "Quevedo",
+  "responsable": "Juan Pérez",
+  "telefono": "0991234567",
+  "capacidadM2": 500.0,
+  "estado": "ACTIVA",
+  "principal": true
+}
+```
+
+#### Actualizar bodega (PUT)
+
+```json
+{
+  "codigo": "BOD-001",
+  "nombre": "Bodega Central Actualizada",
+  "descripcion": "Descripción modificada",
+  "direccion": "Av. Principal 456",
+  "ciudad": "Quevedo",
+  "responsable": "María Gómez",
+  "telefono": "0999876543",
+  "capacidadM2": 600.0,
+  "estado": "ACTIVA",
+  "principal": false
+}
+```
+
+### Códigos de Estado HTTP
+
+- **200 OK** - Solicitud exitosa
+- **201 Created** - Recurso creado exitosamente
+- **204 No Content** - Recurso eliminado exitosamente
+- **400 Bad Request** - Error de validación
+- **404 Not Found** - Recurso no encontrado (BodegaNoEncontradaException)
+- **409 Conflict** - Violación de reglas de negocio (código duplicado o bodega principal duplicada)
+
+### Diagrama de Endpoints
+
+![Diagrama de Endpoints](images/diagrama-endpoints.png)
+
+> *Diagrama visual de todos los endpoints de la API organizados por método HTTP*
+
+## 🧪 Pruebas con Postman
+
+El proyecto incluye una colección de Postman para probar todos los endpoints.
+
+### Pasos para ejecutar:
+
+1. Iniciar la aplicación Spring Boot
+2. Abrir Postman e importar: `postman/SGCF-Bodegas.postman_collection.json`
+3. Ejecutar la colección con **Collection Runner** en orden secuencial
+4. La colección contiene solicitudes que cubren:
+   - Casos exitosos (200, 201, 204)
+   - Errores de validación (400)
+   - Recursos no encontrados (404)
+   - Conflictos de unicidad (409)
+
+> 💡 **Tip:** Reinicia la aplicación antes de volver a ejecutar la colección para restaurar los datos iniciales.
+
+## 📸 Capturas de Pantalla
+
+### Estructura del Proyecto
+
+![Estructura del Proyecto](images/estructura-proyecto.png)
+
+> *Vista de la estructura de paquetes y archivos del proyecto en IntelliJ IDEA*
+
+### Ejemplo Crear Bodega (POST)
+
+![Crear Bodega](images/crear-bodega.png)
+
+> *Ejemplo de creación de una nueva bodega vía Postman*
+
+### Ejemplo Listar Bodegas (GET)
+
+![Listar Bodegas](images/listar-bodegas.png)
+
+> *Respuesta JSON del endpoint GET /api/bodegas*
+
+### Validación Código Duplicado (409)
+
+![Código Duplicado](images/codigo-duplicado.png)
+
+> *Error al intentar crear una bodega con código duplicado*
+
+### Validación Bodega Principal Duplicada (409)
+
+![Bodega Principal Duplicada](images/bodega-principal-duplicada.png)
+
+> *Error al intentar crear una segunda bodega principal activa*
+
+### Bodega No Encontrada (404)
+
+![Bodega No Encontrada](images/bodega-no-encontrada.png)
+
+> *Error al buscar una bodega con ID inexistente*
+
+## 📝 Alcance del Proyecto
+
+Este proyecto es una práctica educativa que incluye:
+
+- ✅ Datos almacenados en memoria (no persistente)
+- ✅ API REST completa sin frontend
+- ✅ Sin base de datos relacional
+- ✅ Enfoque en backend y validaciones de negocio
+- ✅ Arquitectura por capas con separación de responsabilidades
+
+---
+
+## 👤 Autor
+
+<div align="center">
+
+**Byron Omar Almeida Coello**
+
+Estudiante de Sistemas de Información
+Universidad Técnica Estatal de Quevedo (UTEQ)
+
+*Bases de la Programación Web · Semestre IV*
+
+</div>
+
+---
+
+<div align="center">
+
+  **[⬆ Volver al inicio](#-api-rest-de-gestión-de-bodegas)**
+
+</div>
