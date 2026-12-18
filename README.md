@@ -136,6 +136,12 @@ La API estará disponible en: **http://localhost:8080**
 | `PUT` | `/api/bodegas/{id}` | Actualizar bodega existente | 200, 400, 404, 409 |
 | `DELETE` | `/api/bodegas/{id}` | Eliminar bodega | 204, 404 |
 
+### Diagrama de Endpoints
+
+![Diagrama de Endpoints](images/diagrama-endpoints.png)
+
+> *Diagrama visual de todos los endpoints de la API organizados por método HTTP*
+
 ### Ejemplos de Uso
 
 #### Crear bodega (POST)
@@ -180,12 +186,6 @@ La API estará disponible en: **http://localhost:8080**
 - **400 Bad Request** - Error de validación
 - **404 Not Found** - Recurso no encontrado (BodegaNoEncontradaException)
 - **409 Conflict** - Violación de reglas de negocio (código duplicado o bodega principal duplicada)
-
-### Diagrama de Endpoints
-
-![Diagrama de Endpoints](images/diagrama-endpoints.png)
-
-> *Diagrama visual de todos los endpoints de la API organizados por método HTTP*
 
 <a id="pruebas"></a>
 ## 🧪 Pruebas con Postman
