@@ -1,0 +1,398 @@
+{
+  "info": {
+    "_postman_id": "9a61f4ac-b336-4c2f-bc02-5bf19526ffda",
+    "name": "Semana 07",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59228393",
+    "_collection_link": "https://go.postman.co/collection/59228393-9a61f4ac-b336-4c2f-bc02-5bf19526ffda?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "U2_SGCF_Almeida_Coello",
+      "item": [
+        {
+          "name": "01 GET Listar bodegas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 GET Buscar bodega por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 GET Buscar bodega inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 POST Crear bodega PRINCIPAL",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-001\",\r\n    \"nombre\": \"Bodega Principal\",\r\n    \"descripcion\": \"Almacenamiento general de productos\",\r\n    \"direccion\": \"Av. 9 de Octubre y Boyacá\",\r\n    \"ciudad\": \"Guayaquil\",\r\n    \"responsable\": \"Carlos Mendoza\",\r\n    \"telefono\": \"0998765432\",\r\n    \"capacidadM2\": 500.0,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": true\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 POST Crear bodega NORTE",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-002\",\r\n    \"nombre\": \"Bodega Norte\",\r\n    \"descripcion\": \"Almacenamiento y distribución de productos para la zona norte\",\r\n    \"direccion\": \"Av. Francisco de Orellana\",\r\n    \"ciudad\": \"Guayaquil\",\r\n    \"responsable\": \"María Torres\",\r\n    \"telefono\": \"0987654321\",\r\n    \"capacidadM2\": 250.0,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": false\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 POST Crear bodega REGIONAL",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-003\",\r\n    \"nombre\": \"Bodega Regional\",\r\n    \"descripcion\": \"Centro de almacenamiento y distribución para la provincia de Los Ríos\",\r\n    \"direccion\": \"Av. Quito y calle Bolívar\",\r\n    \"ciudad\": \"Quevedo\",\r\n    \"responsable\": \"Luis Fernández\",\r\n    \"telefono\": \"0991234567\",\r\n    \"capacidadM2\": 180.0,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": false\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 POST Crear bodega SECUNDARIA",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-004\",\r\n    \"nombre\": \"Bodega Secundaria\",\r\n    \"descripcion\": \"Almacenamiento temporal de productos y materiales\",\r\n    \"direccion\": \"Av. 6 de Octubre y calle Sucre\",\r\n    \"ciudad\": \"Babahoyo\",\r\n    \"responsable\": \"Ana Rodríguez\",\r\n    \"telefono\": \"0981122334\",\r\n    \"capacidadM2\": 120.0,\r\n    \"estado\": \"INACTIVA\",\r\n    \"principal\": false\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 POST Crear código duplicado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-001\",\r\n    \"nombre\": \"Bodega Duplicada\",\r\n    \"descripcion\": \"Prueba de validación de código duplicado\",\r\n    \"direccion\": \"Av. Principal\",\r\n    \"ciudad\": \"Guayaquil\",\r\n    \"responsable\": \"Pedro Sánchez\",\r\n    \"telefono\": \"0987654321\",\r\n    \"capacidadM2\": 100.0,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": false\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 POST Crear segunda bodega principal ACTIVA",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-005\",\r\n    \"nombre\": \"Bodega Principal Alternativa\",\r\n    \"descripcion\": \"Prueba de segunda bodega principal activa\",\r\n    \"direccion\": \"Av. 25 de Julio\",\r\n    \"ciudad\": \"Guayaquil\",\r\n    \"responsable\": \"Roberto Castillo\",\r\n    \"telefono\": \"0995556677\",\r\n    \"capacidadM2\": 300.0,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": true\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 POST Crear bodega con datos inválidos",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"\",\r\n    \"nombre\": \"\",\r\n    \"descripcion\": \"Prueba de validaciones\",\r\n    \"direccion\": \"Av. Principal\",\r\n    \"ciudad\": \"Guayaquil\",\r\n    \"responsable\": \"Pedro Sánchez\",\r\n    \"telefono\": \"ABC123\",\r\n    \"capacidadM2\": -50,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": true\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 PUT Actualizar bodega",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"codigo\": \"BOD-002\",\r\n    \"nombre\": \"Bodega Norte Actualizada\",\r\n    \"descripcion\": \"Centro de almacenamiento y distribución actualizado\",\r\n    \"direccion\": \"Av. Francisco de Orellana y Juan Tanca Marengo\",\r\n    \"ciudad\": \"Guayaquil\",\r\n    \"responsable\": \"María Torres\",\r\n    \"telefono\": \"0987654321\",\r\n    \"capacidadM2\": 350.0,\r\n    \"estado\": \"ACTIVA\",\r\n    \"principal\": false\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 DELETE Eliminar bodega",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 DELETE Eliminar bodega inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/bodegas/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bodegas",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
