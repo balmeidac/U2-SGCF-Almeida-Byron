@@ -19,9 +19,10 @@
 
 ## 📋 Descripción
 
-API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión de bodegas en un Sistema Comercial y de Facturación. Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y almacenamiento en memoria.
+API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión de bodegas en un Sistema Comercial y de Facturación. Implementa operaciones CRUD completas, validaciones de negocio, manejo global de excepciones, un filtro y un interceptor registrados en consola, una vista web con Thymeleaf y almacenamiento temporal en memoria dentro de la capa de servicio.
 
-**Endpoint principal:** `/api/bodegas`
+**Endpoint principal:** `/api/bodegas`  
+**Vista web (Thymeleaf):** `/bodegas`
 
 ## 📊 Modelo de Datos
 
@@ -29,7 +30,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 
 | Atributo | Tipo | Restricciones |
 |----------|------|--------------|
-| `id` | Long | Autogenerado por el repositorio |
+| `id` | Long | Autogenerado por el servicio |
 | `codigo` | String | Obligatorio, único (case-insensitive) |
 | `nombre` | String | Obligatorio |
 | `descripcion` | String | Opcional |
@@ -58,12 +59,11 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 ### Estructura de Paquetes
 
 - **`model`** - Entidades de dominio (Bodega)
-- **`repository`** - Repositorio en memoria (BodegaRepositoryMemoria)
-- **`service`** - Lógica de negocio y validaciones
+- **`service`** - Interfaz `BodegaService` e implementación `BodegaServiceImpl`: lógica de negocio, validaciones y colección `LinkedHashMap` en memoria (no hay repositorios)
 - **`controller`** - Endpoints REST (BodegaRestController) y Web (BodegaWebController)
 - **`dto`** - Objetos de transferencia de datos (Request/Response)
 - **`exception`** - Excepciones personalizadas de negocio
-- **`config`** - Configuración de la aplicación (WebConfig)
+- **`config`** - `AuditoriaFilter` (filtro), `TiempoInterceptor` (interceptor) y `WebConfig`
 
 ### Patrones de Diseño
 
@@ -81,7 +81,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 | Spring Boot | 4.1.3 | Framework principal |
 | Spring Web MVC | - | API REST y controladores web |
 | Spring Validation | - | Validación de beans |
-| Thymeleaf | - | Motor de plantillas (opcional) |
+| Thymeleaf | - | Motor de plantillas para la vista `/bodegas` |
 | Maven | 3.x | Gestión de dependencias |
 
 ## 📦 Requisitos Previos
@@ -98,7 +98,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 
 ```bash
 git clone https://github.com/balmeidac/U2-SGCF-Almeida-Byron.git
-cd U2_SGCF_Almeida_Coello
+cd U2-SGCF-Almeida-Byron
 ```
 
 ### Compilar y ejecutar
@@ -121,7 +121,9 @@ cd U2_SGCF_Almeida_Coello
 
 La API estará disponible en: **http://localhost:8080**
 
-> ⚠️ **Nota:** Este proyecto utiliza un repositorio en memoria, por lo que los datos se pierden al detener la aplicación.
+La vista con la tabla de bodegas está en: **http://localhost:8080/bodegas**
+
+> ⚠️ **Nota:** Los datos se guardan en una colección en memoria dentro del servicio (sin base de datos ni repositorios), por lo que se pierden al detener la aplicación.
 
 <a id="endpoints"></a>
 ## 🔌 Endpoints de la API
@@ -178,6 +180,11 @@ La API estará disponible en: **http://localhost:8080**
 }
 ```
 
+### Filtro e interceptor
+
+- **`AuditoriaFilter`** (nivel Servlet): imprime en consola el método HTTP y la URL de cada solicitud.
+- **`TiempoInterceptor`** (Spring MVC): imprime en consola el tiempo de procesamiento de la solicitud.
+
 ### Códigos de Estado HTTP
 
 - **200 OK** - Solicitud exitosa
@@ -195,7 +202,7 @@ El proyecto incluye una colección de Postman para probar todos los endpoints.
 ### Pasos para ejecutar:
 
 1. Iniciar la aplicación Spring Boot
-2. Abrir Postman e importar: `postman/SGCF-Bodegas.postman_collection.json`
+2. Abrir Postman e importar: `postman/U2_SGCF.postman_collection.json`
 3. Ejecutar la colección con **Collection Runner** en orden secuencial
 4. La colección contiene solicitudes que cubren:
    - Casos exitosos (200, 201, 204)
@@ -203,7 +210,7 @@ El proyecto incluye una colección de Postman para probar todos los endpoints.
    - Recursos no encontrados (404)
    - Conflictos de unicidad (409)
 
-> 💡 **Tip:** Reinicia la aplicación antes de volver a ejecutar la colección para restaurar los datos iniciales.
+> 💡 **Tip:** Reinicia la aplicación antes de volver a ejecutar la colección para dejar la colección en memoria vacía.
 
 ## 📸 Capturas de Pantalla
 
@@ -218,6 +225,12 @@ El proyecto incluye una colección de Postman para probar todos los endpoints.
 ![Crear Bodega](images/crear-bodega.png)
 
 > *Ejemplo de creación de una nueva bodega vía Postman*
+
+### Vista Thymeleaf (/bodegas)
+
+![Vista Thymeleaf](images/vista-thymeleaf.png)
+
+> *Tabla de bodegas; coincide con la respuesta de GET /api/bodegas*
 
 ### Ejemplo Listar Bodegas (GET)
 
@@ -248,7 +261,7 @@ El proyecto incluye una colección de Postman para probar todos los endpoints.
 Este proyecto es una práctica educativa que incluye:
 
 - ✅ Datos almacenados en memoria (no persistente)
-- ✅ API REST completa sin frontend
+- ✅ API REST completa y una vista web sencilla con Thymeleaf
 - ✅ Sin base de datos relacional
 - ✅ Enfoque en backend y validaciones de negocio
 - ✅ Arquitectura por capas con separación de responsabilidades

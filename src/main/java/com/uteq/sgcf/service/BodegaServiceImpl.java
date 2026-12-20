@@ -1,4 +1,3 @@
-
 package com.uteq.sgcf.service;
 
 import com.uteq.sgcf.dto.BodegaRequest;
@@ -7,25 +6,23 @@ import com.uteq.sgcf.exception.BodegaNoEncontradaException;
 import com.uteq.sgcf.exception.BodegaPrincipalDuplicadaException;
 import com.uteq.sgcf.exception.CodigoBodegaDuplicadoException;
 import com.uteq.sgcf.model.Bodega;
-import com.uteq.sgcf.repository.BodegaRepositoryMemoria;
 import org.springframework.stereotype.Service;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class BodegaServiceImpl implements BodegaService {
 
-    // INYECCIÓN DE DEPENDENCIA: Repositorio de bodega inyectado por Spring
-    private final BodegaRepositoryMemoria repository;
-
-    public BodegaServiceImpl(BodegaRepositoryMemoria repository) {
-        this.repository = repository;
-    }
+    // ALMACENAMIENTO TEMPORAL: colección en memoria dentro de la capa de servicio
+    private final Map<Long, Bodega> bodegas = new LinkedHashMap<>();
+    private Long siguienteId = 1L;
 
     // Retrieve all warehouses
     @Override
-    public List<BodegaResponse> listar() {
-        return repository.listarTodas()
+    public synchronized List<BodegaResponse> listar() {
+        return bodegas.values()
                 .stream()
                 .map(this::convertirAResponse)
                 .toList();
@@ -33,27 +30,27 @@ public class BodegaServiceImpl implements BodegaService {
 
     // Retrieve a warehouse by ID
     @Override
-    public BodegaResponse buscarPorId(Long id) {
-        Bodega bodega = obtenerBodega(id);
-        return convertirAResponse(bodega);
+    public synchronized BodegaResponse buscarPorId(Long id) {
+        return convertirAResponse(obtenerBodega(id));
     }
 
     // Register a new warehouse
     @Override
-    public BodegaResponse crear(BodegaRequest request) {
+    public synchronized BodegaResponse crear(BodegaRequest request) {
 
         validarCodigoDuplicado(request.codigo(), null);
         validarBodegaPrincipal(request.principal(), request.estado(), null);
 
         Bodega bodega = convertirAModelo(request);
-        repository.guardar(bodega);
+        bodega.setId(siguienteId++);   // identificador autogenerado
+        bodegas.put(bodega.getId(), bodega);
 
         return convertirAResponse(bodega);
     }
 
     // Update an existing warehouse
     @Override
-    public BodegaResponse actualizar(Long id, BodegaRequest request) {
+    public synchronized BodegaResponse actualizar(Long id, BodegaRequest request) {
 
         Bodega bodega = obtenerBodega(id);
 
@@ -71,30 +68,30 @@ public class BodegaServiceImpl implements BodegaService {
         bodega.setEstado(request.estado());
         bodega.setPrincipal(request.principal());
 
-        repository.guardar(bodega);
-
         return convertirAResponse(bodega);
     }
 
     // Delete a warehouse
     @Override
-    public void eliminar(Long id) {
+    public synchronized void eliminar(Long id) {
         obtenerBodega(id);
-        repository.eliminar(id);
+        bodegas.remove(id);
     }
 
     // Find a warehouse or throw an exception
     private Bodega obtenerBodega(Long id) {
-        return repository.buscarPorId(id)
-                .orElseThrow(() -> new BodegaNoEncontradaException(
-                        "No existe una bodega con el ID: " + id
-                ));
+        Bodega bodega = bodegas.get(id);
+        if (bodega == null) {
+            throw new BodegaNoEncontradaException(
+                    "No existe una bodega con el ID: " + id);
+        }
+        return bodega;
     }
 
     // REGLA DE NEGOCIO: El código de bodega debe ser único (no puede duplicarse)
     private void validarCodigoDuplicado(String codigo, Long idExcluir) {
 
-        boolean duplicado = repository.listarTodas().stream()
+        boolean duplicado = bodegas.values().stream()
                 .anyMatch(b ->
                         b.getCodigo().trim().equalsIgnoreCase(codigo.trim())
                                 && !b.getId().equals(idExcluir)
@@ -113,7 +110,7 @@ public class BodegaServiceImpl implements BodegaService {
 
         if (Boolean.TRUE.equals(principal) && "ACTIVA".equals(estado)) {
 
-            boolean existePrincipalActiva = repository.listarTodas().stream()
+            boolean existePrincipalActiva = bodegas.values().stream()
                     .anyMatch(b ->
                             Boolean.TRUE.equals(b.getPrincipal())
                                     && "ACTIVA".equals(b.getEstado())
