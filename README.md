@@ -87,7 +87,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 ## 📦 Requisitos Previos
 
 - **JDK 21** instalado y configurado
-- **Maven** (incluido como wrapper en el proyecto)
+- **Maven 3.9 o superior** instalado y disponible en el PATH (`mvn -version`)
 - **Postman** (opcional, para probar la colección)
 - Conexión a internet (primera ejecución para descargar dependencias)
 
@@ -103,19 +103,12 @@ cd U2-SGCF-Almeida-Byron
 
 ### Compilar y ejecutar
 
-**Windows (PowerShell):**
-
-```powershell
-.\mvnw.cmd clean verify
-.\mvnw.cmd spring-boot:run
-```
-
-**Linux/macOS:**
-
 ```bash
-./mvnw clean verify
-./mvnw spring-boot:run
+mvn clean verify
+mvn spring-boot:run
 ```
+
+También puede abrirse en IntelliJ IDEA y ejecutarse la clase `SgcfBackendApplication`.
 
 ### Acceso a la API
 
