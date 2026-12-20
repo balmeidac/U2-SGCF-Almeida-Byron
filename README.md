@@ -1,6 +1,6 @@
 <div align="center">
 
-  # 🏭 API REST de Gestión de Bodegas
+  # 🏭 API REST de Gestión de Bodegas {#inicio}
 
   **Universidad Técnica Estatal de Quevedo (UTEQ)**
 
@@ -279,6 +279,6 @@ Universidad Técnica Estatal de Quevedo (UTEQ)
 
 <div align="center">
 
-  **[⬆ Volver al inicio](#api-rest-de-gestin-de-bodegas)**
+  **[⬆ Volver al inicio](#inicio)**
 
 </div>
