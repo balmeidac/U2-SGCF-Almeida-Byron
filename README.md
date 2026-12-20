@@ -4,10 +4,10 @@
 
   **Universidad Técnica Estatal de Quevedo (UTEQ)**
 
-  ![Java](https://img.shields.io/badge/Java-21-orange)
-  ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.3-green)
-  ![Maven](https://img.shields.io/badge/Maven-3.x-red)
-  ![License](https://img.shields.io/badge/License-Educational-blue)
+  [![Java](https://img.shields.io/badge/Java-21-orange)](https://openjdk.org/projects/jdk/21/)
+  [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.3-green)](https://spring.io/projects/spring-boot)
+  [![Maven](https://img.shields.io/badge/Maven-3.x-red)](https://maven.apache.org/)
+  [![License](https://img.shields.io/badge/License-Educational-blue)](https://github.com/balmeidac/U2-SGCF-Almeida-Byron)
 
   **Bases de la Programación Web · Unidad 2 · Sistema Comercial y de Facturación**
 
